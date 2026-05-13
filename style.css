@@ -1,0 +1,548 @@
+/* =========================================================
+   Smart Form Validator — style.css
+   Beginner-friendly: every section is clearly labeled
+   ========================================================= */
+
+/* ----------------------------------------------------------
+   1. CSS VARIABLES (easy to change colours/fonts in one place)
+   ---------------------------------------------------------- */
+:root {
+  --clr-bg:       #0d0f14;
+  --clr-surface:  #15181f;
+  --clr-border:   #2a2e3a;
+  --clr-accent:   #f5c542;
+  --clr-accent2:  #e8843a;
+  --clr-text:     #e8eaf0;
+  --clr-muted:    #7a7f94;
+  --clr-success:  #3ecf8e;
+  --clr-danger:   #ff5c5c;
+  --clr-warning:  #f0a500;
+
+  --font-display: 'Space Mono', monospace;
+  --font-body:    'DM Sans', sans-serif;
+
+  --radius:       14px;
+  --radius-sm:    8px;
+  --transition:   0.25s ease;
+}
+
+/* ----------------------------------------------------------
+   2. BASE RESET & BODY
+   ---------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ----------------------------------------------------------
+   3. HEADER
+   ---------------------------------------------------------- */
+.site-header {
+  background: linear-gradient(135deg, #0d0f14 0%, #1a1d27 100%);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 60px 0 50px;
+}
+
+.badge-label {
+  display: inline-block;
+  background: rgba(245, 197, 66, 0.12);
+  color: var(--clr-accent);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(245, 197, 66, 0.25);
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1.1;
+}
+
+.site-title span {
+  color: var(--clr-accent);
+}
+
+.site-sub {
+  color: var(--clr-muted);
+  font-size: 0.95rem;
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+/* ----------------------------------------------------------
+   4. STEP PROGRESS BAR
+   ---------------------------------------------------------- */
+.step-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--clr-border);
+  background: var(--clr-surface);
+  color: var(--clr-muted);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.step-item span {
+  font-size: 0.72rem;
+  color: var(--clr-muted);
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  transition: var(--transition);
+}
+
+/* Active step */
+.step-item.active .step-dot {
+  background: var(--clr-accent);
+  border-color: var(--clr-accent);
+  color: #0d0f14;
+}
+
+.step-item.active span {
+  color: var(--clr-accent);
+}
+
+/* Completed step */
+.step-item.done .step-dot {
+  background: var(--clr-success);
+  border-color: var(--clr-success);
+  color: #0d0f14;
+}
+
+.step-item.done span {
+  color: var(--clr-success);
+}
+
+/* Line between steps */
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--clr-border);
+  min-width: 40px;
+  max-width: 80px;
+  margin-bottom: 22px;
+  transition: background var(--transition);
+}
+
+.step-line.done {
+  background: var(--clr-success);
+}
+
+/* ----------------------------------------------------------
+   5. FORM CARD
+   ---------------------------------------------------------- */
+.form-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 576px) {
+  .form-card {
+    padding: 28px 20px;
+  }
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--clr-text);
+  margin-bottom: 4px;
+}
+
+.step-desc {
+  color: var(--clr-muted);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+/* ----------------------------------------------------------
+   6. LABELS
+   ---------------------------------------------------------- */
+.form-label {
+  color: var(--clr-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* ----------------------------------------------------------
+   7. INPUT WRAPPER (icon + input + optional button)
+   ---------------------------------------------------------- */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--clr-muted);
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 2;
+  transition: color var(--transition);
+}
+
+.custom-input {
+  background: #1c2030;
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 12px 14px 12px 42px;
+  width: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+/* Override Bootstrap's default white background */
+.custom-input:focus {
+  background: #1c2030;
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.15);
+  color: var(--clr-text);
+}
+
+/* When icon's parent input is focused, colour the icon */
+.input-wrap:focus-within .input-icon {
+  color: var(--clr-accent);
+}
+
+/* Valid state — green border */
+.custom-input.is-valid-custom {
+  border-color: var(--clr-success) !important;
+}
+
+/* Invalid state — red border */
+.custom-input.is-invalid-custom {
+  border-color: var(--clr-danger) !important;
+  box-shadow: 0 0 0 3px rgba(255, 92, 92, 0.15) !important;
+}
+
+/* ----------------------------------------------------------
+   8. SHOW / HIDE PASSWORD TOGGLE BUTTON
+   ---------------------------------------------------------- */
+.toggle-pw {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--clr-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  transition: color var(--transition);
+  z-index: 2;
+}
+
+.toggle-pw:hover {
+  color: var(--clr-accent);
+}
+
+/* ----------------------------------------------------------
+   9. ERROR MESSAGES
+   ---------------------------------------------------------- */
+.invalid-msg {
+  color: var(--clr-danger);
+  font-size: 0.8rem;
+  margin-top: 6px;
+  min-height: 18px;          /* reserves space so layout doesn't jump */
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ----------------------------------------------------------
+   10. FIELD HINT
+   ---------------------------------------------------------- */
+.field-hint {
+  color: var(--clr-muted);
+  font-size: 0.78rem;
+  margin-top: 5px;
+}
+
+/* ----------------------------------------------------------
+   11. PASSWORD STRENGTH BAR
+   ---------------------------------------------------------- */
+.strength-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 5px;
+  background: var(--clr-border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.strength-label {
+  font-size: 0.78rem;
+  font-family: var(--font-display);
+  color: var(--clr-muted);
+  min-width: 50px;
+}
+
+/* ----------------------------------------------------------
+   12. BUTTONS
+   ---------------------------------------------------------- */
+.btn-next {
+  background: var(--clr-accent);
+  color: #0d0f14;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 13px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-next:hover {
+  background: #e0b43b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(245, 197, 66, 0.25);
+  color: #0d0f14;
+}
+
+.btn-next:active {
+  transform: translateY(0);
+}
+
+.btn-back {
+  background: transparent;
+  color: var(--clr-muted);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  padding: 13px 24px;
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.btn-back:hover {
+  border-color: var(--clr-muted);
+  color: var(--clr-text);
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, var(--clr-accent2), var(--clr-accent));
+  color: #0d0f14;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 13px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+  transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-submit:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(232, 132, 58, 0.3);
+  color: #0d0f14;
+}
+
+/* ----------------------------------------------------------
+   13. REVIEW SUMMARY CARD
+   ---------------------------------------------------------- */
+.summary-card {
+  background: #1c2030;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-key {
+  color: var(--clr-muted);
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-val {
+  color: var(--clr-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: right;
+  max-width: 55%;
+  word-break: break-all;
+}
+
+/* ----------------------------------------------------------
+   14. TERMS CHECKBOX (custom styled)
+   ---------------------------------------------------------- */
+.custom-check .form-check-input {
+  background-color: #1c2030;
+  border-color: var(--clr-border);
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.custom-check .form-check-input:checked {
+  background-color: var(--clr-accent);
+  border-color: var(--clr-accent);
+}
+
+.custom-check .form-check-input:focus {
+  box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.2);
+}
+
+.custom-check .form-check-label {
+  color: var(--clr-muted);
+  font-size: 0.88rem;
+  cursor: pointer;
+  padding-left: 6px;
+}
+
+.terms-link {
+  color: var(--clr-accent);
+  text-decoration: none;
+}
+
+.terms-link:hover {
+  text-decoration: underline;
+}
+
+/* ----------------------------------------------------------
+   15. SUCCESS BANNER
+   ---------------------------------------------------------- */
+.success-banner {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-success);
+  border-radius: var(--radius);
+  padding: 50px 40px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(62, 207, 142, 0.1);
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.success-icon {
+  font-size: 3.5rem;
+  margin-bottom: 14px;
+}
+
+.success-banner h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--clr-success);
+  margin-bottom: 10px;
+}
+
+.success-banner p {
+  color: var(--clr-muted);
+  font-size: 0.92rem;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ----------------------------------------------------------
+   16. FOOTER
+   ---------------------------------------------------------- */
+.site-footer-bottom {
+  border-top: 1px solid var(--clr-border);
+  color: var(--clr-muted);
+  font-size: 0.82rem;
+}
+
+.site-footer-bottom a {
+  color: var(--clr-accent);
+  text-decoration: none;
+}
+
+.site-footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+/* ----------------------------------------------------------
+   17. STEP TRANSITION ANIMATION
+   ---------------------------------------------------------- */
+.form-step {
+  animation: fadeSlide 0.3s ease both;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------------------------------------------
+   18. SCROLLBAR (nice dark scrollbar for webkit browsers)
+   ---------------------------------------------------------- */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--clr-bg); }
+::-webkit-scrollbar-thumb { background: var(--clr-border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--clr-muted); }
